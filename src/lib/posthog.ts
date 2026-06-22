@@ -10,8 +10,11 @@ export async function captureServerEvent(
 
   // Fresh client per call: avoids stale singleton state in warm serverless
   // invocations. flushAt:1 queues & immediately flushes on capture().
+  const rawHost = process.env.NEXT_PUBLIC_POSTHOG_HOST
+  const host = rawHost?.startsWith('https://') ? rawHost : 'https://us.i.posthog.com'
+
   const client = new PostHog(key, {
-    host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
+    host,
     flushAt: 1,
     flushInterval: 0,
   })
